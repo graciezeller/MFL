@@ -1,10 +1,12 @@
-MFL: general workflow for image processing
+# MFL: general workflow for image processing
 
 The majority of this information comes straight from the [SHINIER documentation](https://github.com/Charestlab/shinier) (or see the [online version](https://shinier.readthedocs.io/en/latest/))
 
 ## How Joon and Shimin processed their images using SHINE in MATLAB
 
-Here's a quick rundown of how we processed the images:
+Full email [pdf](SF_directions_Shimin.pdf)
+
+"Here's a quick rundown of how we processed the images:
 
 We used the SHINE toolbox in MATLAB (Willenbockel et al., 2010) to control low-level visual properties across the stimulus set, specifically luminance and spatial frequency.
 
@@ -14,7 +16,7 @@ More specifically, histMatch adjusts the images to have the same luminance histo
 
 We ran 16 iterations (it = 16) of these two procedures on the entire image, without separating the figure from the background. All other settings were left at their defaults (rescaling = 1, no SSIM optimization).
 
-One thing worth mentioning is that these two matching procedures can partially interfere with each other. Adjusting the luminance histogram can change the Fourier amplitude spectrum, and vice versa. That's why we used multiple iterations to improve convergence. Since each iteration ends with sfMatch, the final images have matched Fourier amplitude spectra, while their luminance histograms are very close, although not necessarily identical.
+One thing worth mentioning is that these two matching procedures can partially interfere with each other. Adjusting the luminance histogram can change the Fourier amplitude spectrum, and vice versa. That's why we used multiple iterations to improve convergence. Since each iteration ends with sfMatch, the final images have matched Fourier amplitude spectra, while their luminance histograms are very close, although not necessarily identical."
 
 ## Step-by-step, how to equalize SF accross images using SHINIER
 - To start up the command line interface, run `shinier --show_results --image_index=1` in terminal
