@@ -21,7 +21,44 @@ Full email [pdf](SF_directions_Shimin.pdf)
 - To start up the command line interface, run `shinier --show_results --image_index=1` in terminal
 - First, it will ask for the file path to the folder of your images. SHINIER expects the raw filepath, so you need to delete the quotation marks that are automatically added, e.g., `'path/path/path'` should be entered as `path/path/path`.
 - Next, it will ask for the file path to the folder where the output should be saved.
-- ...
+- In addition to your new images and a beautiful graph of the spectrum and histogram matching, it will give you output like this:
+
+```python
+	---- io  ----
+	input_folder        : /Users/graciezeller/Desktop/Research/CoCo_Lab/Papers, Posters, and Presentations/2026_11_MFL/Stimuli/SHINIER_TEST/raw_images
+	output_folder       : /Users/graciezeller/Desktop/Research/CoCo_Lab/Papers, Posters, and Presentations/2026_11_MFL/Stimuli/SHINIER_TEST/output
+
+	---- mode  ----
+	mode                : 8
+	seed                : None
+	legacy_mode         : False
+	iterations          : 1
+
+	---- color  ----
+	as_gray             : False
+	linear_luminance    : False
+	rec_standard        : 2
+	gamut_strategy      : constrain_image_chrominance
+
+	---- dithering_memory  ----
+	dithering           : 0
+	conserve_memory     : True
+
+	---- histogram  ----
+	hist_optim          : False
+	hist_specification  : 4
+	hist_iterations     : 10
+	target_hist         : AVERAGE
+
+	---- fourier  ----
+	rescaling           : 0
+	target_spectrum     : AVERAGE
+	fft_padding_mode    : 0
+	fft_padding_value   : 300
+
+	---- misc  ----
+	verbose             : 0
+```
 
 
 ## Processing modes
