@@ -1,6 +1,6 @@
 MFL: general workflow for image processing
 
-For detailed documentation, see [https://shinier.readthedocs.io/en/latest/](https://shinier.readthedocs.io/en/latest/) or [https://github.com/Charestlab/shinier](https://github.com/Charestlab/shinier)
+The majority of this information comes straight from the [SHINIER documentation](https://github.com/Charestlab/shinier), or see the [online version](https://shinier.readthedocs.io/en/latest/)
 
 ## How Joon and Shimin processed their images using SHINE in MATLAB
 
@@ -38,6 +38,25 @@ Change the mode number (e.g. `opt = Options(mode=3)`) to change image processing
 | 8    | `spec_match → hist_match` (default) | Spectrum, then histogram  |
 | 9    | `ie_methods` or `dithering`       | Standalone per-image transform (histogram-derived enhancement or dithering) |
 
+### increasing the number of iterations
+
+**Composite modes (5-8) not achieving perfect matching for both histogram and Fourier simultaneously**
+```python
+# Solution: Increase iterations for composite modes
+options = Options(
+    mode=8,  # Spectrum + Histogram
+    iterations=5,
+)
+```
+
+**Scientific Rationale:**
+Composite modes (5-8) apply **two sequential transformations** (e.g., spectrum matching followed by histogram matching). Because each transformation modifies the image in ways that can partially undo the effects of the other, a **single pass rarely yields convergence**. As detailed in the original SHINE documentation, **iterative application** of both steps allows the algorithm to progressively minimize residual discrepancies between the desired luminance distribution and spectral amplitude structure.
+
+1. **Sequential Processing**: Each cycle compensates for the distortions introduced by the preceding transformation (e.g., histogram adjustment altering spectral power).
+2. **Convergence**: Repeated alternation drives both properties toward their joint target values.
+3. **Iterative Refinement**: After several iterations (typically 5), the process reaches a stable equilibrium where further refinement yields negligible improvement.
+
+
 ### Histogram Matching (hist_match)
 
 ```python
@@ -55,6 +74,7 @@ mode = 2  # hist_match only
 **SSIM Optimization:**
 - `hist_optim=1`: SSIM-based optimization ([Avanaki, 2009](https://link.springer.com/article/10.1007/s10043-009-0119-z))
 - `hist_iterations`: Number of iterations (default: 10)
+
 
 ### Spatial frequency matching (sf_match)
 
