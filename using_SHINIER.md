@@ -1,6 +1,6 @@
 MFL: general workflow for image processing
 
-The majority of this information comes straight from the [SHINIER documentation](https://github.com/Charestlab/shinier), or see the [online version](https://shinier.readthedocs.io/en/latest/)
+The majority of this information comes straight from the [SHINIER documentation](https://github.com/Charestlab/shinier) (or see the [online version](https://shinier.readthedocs.io/en/latest/))
 
 ## How Joon and Shimin processed their images using SHINE in MATLAB
 
