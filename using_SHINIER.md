@@ -17,6 +17,14 @@ One thing worth mentioning is that these two matching procedures can partially i
 Full email [pdf](SF_directions_Shimin.pdf)
 
 
+## Raw dot arrays
+
+Rather than producing these using MATLAB, Lauren has an open-source option
+- [app](https://dot-array-stimulus-toolbox-generator.streamlit.app/)
+- [preprint](https://www.psyarxiv.org/preprint/uhsv6/v1)
+
+
+
 ## Step-by-step, how to equalize SF accross images using SHINIER
 - To start up the command line interface, run `shinier --show_results --image_index=1` in terminal
 - First, it will ask for the file path to the folder of your images. SHINIER expects the raw filepath, so you need to delete the quotation marks that are automatically added, e.g., `'path/path/path'` should be entered as `path/path/path`.
