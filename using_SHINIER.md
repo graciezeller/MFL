@@ -2,11 +2,26 @@ MFL: general workflow for image processing
 
 For detailed documentation, see [https://shinier.readthedocs.io/en/latest/](https://shinier.readthedocs.io/en/latest/) or [https://github.com/Charestlab/shinier](https://github.com/Charestlab/shinier)
 
-## Step-by-step, how to equalize SF accross images
+## How Joon and Shimin processed their images using SHINE in MATLAB
+
+Here's a quick rundown of how we processed the images:
+
+We used the SHINE toolbox in MATLAB (Willenbockel et al., 2010) to control low-level visual properties across the stimulus set, specifically luminance and spatial frequency.
+
+In SHINE.m, we set mode = 5, which applies histMatch followed by sfMatch. We chose this mode because we wanted to control both the overall distribution of pixel intensities and the spatial frequency content of the images, rather than matching only one of these properties.
+
+More specifically, histMatch adjusts the images to have the same luminance histogram, while sfMatch equates their Fourier amplitude spectra, so they have the same energy distribution across spatial frequencies and orientations. This helps minimize the possibility that differences between experimental conditions are driven by low-level visual properties rather than the features we're interested in.
+
+We ran 16 iterations (it = 16) of these two procedures on the entire image, without separating the figure from the background. All other settings were left at their defaults (rescaling = 1, no SSIM optimization).
+
+One thing worth mentioning is that these two matching procedures can partially interfere with each other. Adjusting the luminance histogram can change the Fourier amplitude spectrum, and vice versa. That's why we used multiple iterations to improve convergence. Since each iteration ends with sfMatch, the final images have matched Fourier amplitude spectra, while their luminance histograms are very close, although not necessarily identical.
+
+## Step-by-step, how to equalize SF accross images using SHINIER
 - To start up the command line interface, run `shinier --show_results --image_index=1` in terminal
 - First, it will ask for the file path to the folder of your images. SHINIER expects the raw filepath, so you need to delete the quotation marks that are automatically added, e.g., `'path/path/path'` should be entered as `path/path/path`.
 - Next, it will ask for the file path to the folder where the output should be saved.
 - ...
+
 
 ## Processing modes
 Change the mode number (e.g. `opt = Options(mode=3)`) to change image processing. See details below:
@@ -17,8 +32,37 @@ Change the mode number (e.g. `opt = Options(mode=3)`) to change image processing
 | 2    | `hist_match`                      | Histogram matching                        |
 | 3    | `sf_match`                        | Rotational spatial frequency matching     |
 | 4    | `spec_match`                      | Full 2D Fourier spectrum matching         |
-| 5    | `hist_match → sf_match`           | Histogram, then spatial frequency         |
+| 5    | `hist_match → sf_match`           | Histogram, then spatial frequency (this is the setting Joon and Shimin used)         |
 | 6    | `hist_match → spec_match`         | Histogram, then spectrum                  |
 | 7    | `sf_match → hist_match`           | Spatial frequency, then histogram         |
-| 8    | `spec_match → hist_match` (default) | Spectrum, then histogram (recommended)  |
+| 8    | `spec_match → hist_match` (default) | Spectrum, then histogram  |
 | 9    | `ie_methods` or `dithering`       | Standalone per-image transform (histogram-derived enhancement or dithering) |
+
+### Histogram Matching (hist_match)
+
+```python
+mode = 2  # hist_match only
+```
+
+**What it does (sliding-puzzle analogy).** A histogram is only an *inventory* of shades — how many pixels are black, dark gray, gray, or white — with no information about *where* each one goes. The same inventory can be arranged into completely different pictures: below, the scrambled panel and both faces share the **exact same histogram** (13 / 9 / 106 / 96 pixels). Like a sliding puzzle, histogram matching redistributes an image's pixels to reproduce a *target's* inventory of shades, while preserving each pixel's brightness rank so the original structure is kept.
+
+![](figures/sliding_puzzle.png)
+
+**Available Algorithms:**
+- **Exact specification** (`hist_specification=0`): [Coltuc, Bolon & Chassery (2006)](https://www.cin.ufpe.br/~if751/projetos/artigos/Exact%20Histogram%20Specification.pdf) algorithm
+- **Specification with noise** (`hist_specification=1`): Legacy version with noise addition
+
+**SSIM Optimization:**
+- `hist_optim=1`: SSIM-based optimization ([Avanaki, 2009](https://link.springer.com/article/10.1007/s10043-009-0119-z))
+- `hist_iterations`: Number of iterations (default: 10)
+
+### Spatial frequency matching (sf_match)
+
+Equalizes the **mean amplitude per spatial frequency** across images — i.e., the rotational average of the Fourier magnitude spectrum. Image phase (and thus structure) is preserved; only the amplitude envelope is adjusted.
+
+**Algorithm:**
+1 Convert images to float [0, 255] (H×W×C).
+2. Build the target rotational magnitude profile (provided, or averaged from all inputs).
+3. For each image: optionally pad → FFT → replace the radial magnitude profile with the target while keeping the phase → inverse FFT → crop back if padded.
+4. Rescale per `options.rescaling` (0 = none, 1 = per-image, 2 = global, 3 = average) and clip to valid range.
+5. Store float255 outputs and optionally log/plot spectral diagnostics.
