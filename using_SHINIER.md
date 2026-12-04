@@ -4,19 +4,18 @@ The majority of this information comes straight from the [SHINIER documentation]
 
 ## How Joon and Shimin processed their images using SHINE in MATLAB
 
-Full email [pdf](SF_directions_Shimin.pdf)
+From email correspondence with Shimin: 
 
 "Here's a quick rundown of how we processed the images:
 
-We used the SHINE toolbox in MATLAB (Willenbockel et al., 2010) to control low-level visual properties across the stimulus set, specifically luminance and spatial frequency.
+... In SHINE.m, we set mode = 5, which applies histMatch followed by sfMatch. We chose this mode because we wanted to control both the overall distribution of pixel intensities and the spatial frequency content of the images, rather than matching only one of these properties.
 
-In SHINE.m, we set mode = 5, which applies histMatch followed by sfMatch. We chose this mode because we wanted to control both the overall distribution of pixel intensities and the spatial frequency content of the images, rather than matching only one of these properties.
-
-More specifically, histMatch adjusts the images to have the same luminance histogram, while sfMatch equates their Fourier amplitude spectra, so they have the same energy distribution across spatial frequencies and orientations. This helps minimize the possibility that differences between experimental conditions are driven by low-level visual properties rather than the features we're interested in.
-
-We ran 16 iterations (it = 16) of these two procedures on the entire image, without separating the figure from the background. All other settings were left at their defaults (rescaling = 1, no SSIM optimization).
+... We ran 16 iterations (it = 16) of these two procedures on the entire image, without separating the figure from the background. All other settings were left at their defaults (rescaling = 1, no SSIM optimization).
 
 One thing worth mentioning is that these two matching procedures can partially interfere with each other. Adjusting the luminance histogram can change the Fourier amplitude spectrum, and vice versa. That's why we used multiple iterations to improve convergence. Since each iteration ends with sfMatch, the final images have matched Fourier amplitude spectra, while their luminance histograms are very close, although not necessarily identical."
+
+Full email [pdf](SF_directions_Shimin.pdf)
+
 
 ## Step-by-step, how to equalize SF accross images using SHINIER
 - To start up the command line interface, run `shinier --show_results --image_index=1` in terminal
