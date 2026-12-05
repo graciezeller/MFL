@@ -47,7 +47,7 @@ Run order: `gen.txt` → `sf_lum.txt` → `plots.txt`. `contrast.txt` is a separ
     - Shows the mean and 95% confidence interval for each condition on log-log axes
     - Saves `mean_SF_amplitude_profiles.png` in that run's output folder, prints its location and opens the figure
 
-### Outputs of `sf_lum.txt`
+#### Outputs of `sf_lum.txt`
 
 Everything is saved in `sf_lum_matched_N{N_CYCLES}/`. Rerunning with the same `N_CYCLES` deletes and rebuilds this folder.
 
@@ -59,7 +59,7 @@ Everything is saved in `sf_lum_matched_N{N_CYCLES}/`. Rerunning with the same `N
 | `{condition}_sf_diagnostics_final_cycle.png` | SHINIER processing overview of one image per condition, for the last SF step |
 | `cycle_metrics.csv` | Matching quality for each cycle |
 
-### Cycle metrics
+#### Cycle metrics
 
 Values are averaged across images. SF metrics are calculated in linear luminance and exclude the zero frequency (mean luminance). `plots.txt` uses pixel values, so its amplitudes are not directly comparable.
 
@@ -73,7 +73,7 @@ Values are averaged across images. SF metrics are calculated in linear luminance
 | `hist_error_after_lum_step` | The same measure after the histogram step |
 | `pixel_change_from_previous_cycle` | Mean absolute pixel difference from the previous cycle's output (blank for cycle 1, shown as `nan`) |
 
-### Requirements
+#### Requirements
 
 - Python packages: `shinier`, `numpy`, `Pillow`, `matplotlib`, `scipy`
 - Input PNGs in `raw_images/low_SF/` and `raw_images/high_SF/`, with the same dimensions as the references (400 × 400)
