@@ -26,8 +26,8 @@ Rather than producing these using MATLAB, Lauren has an open-source option
 ## Working notes
 - `gen.txt` generates reference images with specific spatial frequency content ~ TV static
 - `contrast.txt` adjusts the background intensity of dot stimuli
-> $I_{new} = B + (I_{original}/255)(255 - B)$
-> $B$ is the new background intensity
+    > - $I_{new} = B + (I_{original}/255)(255 - B)$
+    > - $B$ is the new background intensity
 - `sf.txt` matches images against high and low SF reference images, using SHINIER `mode=3`
 - `lum.txt` matches the luminance histogram across the ENTIRE set of images, e.g., both high and low SF
 - `plots.txt` takes the luminance histogram equated images and gives you the mean SF amplitude distributions for high and low SF
