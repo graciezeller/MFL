@@ -24,6 +24,62 @@ Rather than producing these using MATLAB, Lauren has an open-source option
 - [preprint](https://www.psyarxiv.org/preprint/uhsv6/v1)
 
 ## Working notes
+
+### SHINIER_TEST
+
+Run order: `gen.txt` → `sf_lum.txt` → `plots.txt`. `contrast.txt` is a separate step whose output is not used by `sf_lum.txt`.
+
+- `gen.txt` generates reference images with specific spatial frequency content ~ TV static
+    - 400 × 400 pixels, with low, medium and high SF centered at 0.07, 0.10 and 0.13 cycles/pixel (28, 40 and 52 cycles/image)
+    - Saves to `references/` in the current working directory, so run it from the `SHINIER_TEST` folder
+- `contrast.txt` adjusts the background intensity of dot stimuli
+    - $I_{new} = B + (I_{original}/255)(255 - B)$
+    - $B$ is the new background intensity (currently 60)
+    - Reads from `raw_images/` and saves to `adjusted_contrast/`
+- `sf_lum.txt` (replaces `sf.txt` and `lum.txt`) alternates SF and luminance histogram matching for `N_CYCLES` cycles
+    - Cycle 1 starts from `raw_images/`; each later cycle starts from the previous cycle's output
+    - Step 1: matches each condition to its own SF reference image, using SHINIER `mode=3`
+    - Step 2: matches the luminance histograms of ALL low and high SF images to a common target, recalculated each cycle from that cycle's SF-matched images
+    - The histogram step uses the same NumPy method as the former `lum.txt`. It is approximate because pixels sharing a gray level are mapped together
+    - Medium SF is excluded by default; add `"medium_SF"` to `CONDITIONS` to include it in the cycles and the common target
+- `plots.txt` takes the final images and gives you the mean SF amplitude distributions for high and low SF
+    - `N_CYCLES` must match the `sf_lum.txt` run you want to plot
+    - Shows the mean and 95% confidence interval for each condition on log-log axes
+    - Saves `mean_SF_amplitude_profiles.png` in that run's output folder, prints its location and opens the figure
+
+### Outputs of `sf_lum.txt`
+
+Everything is saved in `sf_lum_matched_N{N_CYCLES}/`. Rerunning with the same `N_CYCLES` deletes and rebuilds this folder.
+
+| File or folder | Contents |
+|---|---|
+| `final/{condition}/` | Images after the last cycle |
+| `cycles/cycle_XX/sf_matched/{condition}/` | Images after the SF step of each cycle |
+| `cycles/cycle_XX/luminance_matched/{condition}/` | Images after the histogram step of each cycle |
+| `{condition}_sf_diagnostics_final_cycle.png` | SHINIER processing overview of one image per condition, for the last SF step |
+| `cycle_metrics.csv` | Matching quality for each cycle |
+
+### Cycle metrics
+
+Values are averaged across images. SF metrics are calculated in linear luminance and exclude the zero frequency (mean luminance). `plots.txt` uses pixel values, so its amplitudes are not directly comparable.
+
+| Column | Meaning |
+|---|---|
+| `cycle` | Cycle number |
+| `sf_shape_error_after_sf_step` | Difference from the reference SF profile after the best overall scaling (lower is better) |
+| `sf_shape_error_after_lum_step` | The same measure after the histogram step |
+| `contrast_ratio_after_lum_step` | Overall SF amplitude relative to the reference (1 = same) |
+| `hist_error_after_sf_step` | Largest gap between an image's cumulative histogram and that cycle's target, before the histogram step |
+| `hist_error_after_lum_step` | The same measure after the histogram step |
+| `pixel_change_from_previous_cycle` | Mean absolute pixel difference from the previous cycle's output (blank for cycle 1, shown as `nan`) |
+
+### Requirements
+
+- Python packages: `shinier`, `numpy`, `Pillow`, `matplotlib`, `scipy`
+- Input PNGs in `raw_images/low_SF/` and `raw_images/high_SF/`, with the same dimensions as the references (400 × 400)
+- The `base` path in each script that has one must point to your `SHINIER_TEST` folder
+  
+### SHINIER_TEST.zip
 - `gen.txt` generates reference images with specific spatial frequency content ~ TV static
 - `contrast.txt` adjusts the background intensity of dot stimuli
     - $I_{new} = B + (I_{original}/255)(255 - B)$
