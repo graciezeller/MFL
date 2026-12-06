@@ -17,9 +17,7 @@ Raw dot images become final stimuli through reference generation, then repeated 
 
 Each reference keeps the phase of random noise n (seed 123).
 
-$
-\phi=\angle\,\mathcal F\{n\},\qquad n\sim\mathcal N(0,1)
-$
+$\phi=\angle\,\mathcal F\{n\},\qquad n\sim\mathcal N(0,1)$
 
 Its amplitude is a log-Gaussian around the center frequency f\_c (cycles/pixel). Here f is radial frequency, σ = 0.5 octaves and A(0) = 0.
 
